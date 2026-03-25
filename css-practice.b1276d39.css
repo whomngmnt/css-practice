@@ -1,0 +1,115 @@
+* {
+  box-sizing: border-box;
+}
+
+body, main, article, section, span, a, img {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.athletes {
+  grid-template-columns: repeat(2, 200px);
+  justify-content: center;
+  gap: 40px 30px;
+  padding-top: 30px;
+  display: grid;
+}
+
+@media (width >= 1000px) {
+  .athletes {
+    grid-template-columns: repeat(4, 200px);
+  }
+}
+
+.athletes__person {
+  text-align: center;
+  cursor: pointer;
+  background-color: #0000;
+  flex-direction: column;
+  align-items: center;
+  transition: background-color;
+  display: flex;
+  position: relative;
+}
+
+.athletes__person:hover {
+  background-color: #eee;
+  padding-inline: 10px;
+}
+
+.athletes__person:hover .athletes__sport, .athletes__person:hover .athletes__pay {
+  opacity: 1;
+}
+
+.athletes__person:hover .athletes__img {
+  border-radius: 15%;
+  transform: scale(1.1);
+}
+
+.athletes__photo-container {
+  background-color: #0000;
+  border-radius: 50%;
+  width: 200px;
+  height: 200px;
+  margin-bottom: 8px;
+  transition: background-color, border-radius;
+  position: relative;
+}
+
+.athletes__img {
+  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+  transition: transform .5s 1s, border-radius .5s 1s;
+}
+
+.athletes__rank {
+  color: #8b0000;
+  z-index: 3;
+  background-color: #fff;
+  border-radius: 50%;
+  justify-content: center;
+  align-items: center;
+  width: 32px;
+  height: 32px;
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  position: absolute;
+  top: 84px;
+  right: 10px;
+}
+
+.athletes__name {
+  color: #2f4f4f;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.athletes__sport {
+  font-size: 21, 6px;
+  opacity: 0;
+  transition: opacity;
+}
+
+.athletes__pay {
+  opacity: 0;
+  transition: opacity;
+}
+
+.athletes__pay:hover {
+  opacity: 1;
+}
+
+.athletes__pay:before {
+  content: "$";
+}
+
+.athletes__pay:after {
+  content: "M";
+}
+/*# sourceMappingURL=css-practice.b1276d39.css.map */
